@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2023级M908班官网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            /* 全局背景图 */
+            background: url("1.png") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+        }
+
+        /* 顶部标题 */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+            letter-spacing: 4px;
+        }
+
+        /* 按钮容器 */
+        .tab-box {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* 切换按钮样式 */
+        .tab-btn {
+            padding: 12px 36px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.35);
+            color: #000;
+            font-weight: bold;
+            backdrop-filter: blur(8px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .tab-btn.active {
+            background: rgba(255, 255, 255, 0.7);
+            transform: translateY(-3px);
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.55);
+        }
+
+        /* 内容容器 + Mac风格平滑动画 */
+        .content-wrap {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            /* 加深背景、提升文字可读性 */
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .content-item {
+            padding: 40px;
+            min-height: 300px;
+            /* 白色字体 + 描边阴影，清晰醒目 */
+            color: #ffffff;
+            font-size: 1.2rem;
+            line-height: 2.2;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+            /* Mac 流畅过渡动画 */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: none;
+        }
+
+        .content-item.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .content-item h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部标题 -->
+    <div class="header">
+        <h1>2023级m908班官网</h1>
+    </div>
+
+    <!-- 切换按钮组 -->
+    <div class="tab-box">
+        <button class="tab-btn active" data-tab="page1">以梦为马，不负韶华！</button>
+        <button class="tab-btn" data-tab="page2">网站作者</button>
+    </div>
+
+    <!-- 切换内容区域 -->
+    <div class="content-wrap">
+        <div class="content-item show" id="page1">
+            <h2>以梦为马，不负韶华</h2>
+            <p>这里是火车站初级中学2023级九年级八班专属官网。</p>
+            <p>以梦为马，不负韶华</p>
+        </div>
+
+        <div class="content-item" id="page2">
+            <h2>网站作者:洛辰不是牢辰</h2>
+            <p>班级名称：火车站初级中学 2023级 九年级八班</p>
+            <p>代码制作：洛辰不是牢辰</p>
+        </div>
+    </div>
+
+    <script>
+        // 获取所有按钮和内容页
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const contentItems = document.querySelectorAll('.content-item');
+
+        // 切换逻辑
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 移除所有按钮激活状态
+                tabBtns.forEach(b => b.classList.remove('active'));
+                // 当前按钮激活
+                btn.classList.add('active');
+
+                // 获取当前页标识
+                const targetTab = btn.getAttribute('data-tab');
+
+                // 切换内容 + 执行动画
+                contentItems.forEach(item => {
+                    item.classList.remove('show');
+                    if (item.id === targetTab) {
+                        item.classList.add('show');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
